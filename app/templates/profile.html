@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - ChartBot{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <div class="profile-header">
+            <img src="https://ui-avatars.com/api/?name={{ current_user.username }}" alt="Profile" class="profile-avatar">
+            <h2>{{ current_user.username }}</h2>
+            <p class="profile-email">{{ current_user.email }}</p>
+            <span class="status-badge status-{{ current_user.status }}">{{ current_user.status.upper() }}</span>
+        </div>
+
+        <form id="profileForm" class="profile-form">
+            <div class="form-group">
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" placeholder="Tell us about yourself">{{ current_user.bio }}</textarea>
+            </div>
+
+            <div class="form-section">
+                <h3>Change Password</h3>
+                <div class="form-group">
+                    <label for="newPassword">New Password (optional)</label>
+                    <input type="password" id="newPassword" name="password" placeholder="Leave blank to keep current password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm Password</label>
+                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </form>
+
+        <div class="profile-stats">
+            <div class="stat">
+                <span class="stat-label">Joined</span>
+                <span class="stat-value">{{ current_user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('profileForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const bio = document.getElementById('bio').value;
+    const password = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmNewPassword').value;
+    
+    if (password && password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+    }
+    
+    try {
+        const response = await fetch('{{ url_for("auth.profile") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                bio: bio,
+                ...(password && { password: password })
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            alert('Profile updated successfully!');
+            if (password) {
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmNewPassword').value = '';
+            }
+        } else {
+            alert(data.message || 'Failed to update profile');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('An error occurred. Please try again.');
+    }
+});
+</script>
+{% endblock %}
