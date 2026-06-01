@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ChartBot{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-sidebar">
+        <div class="user-card">
+            <img src="https://ui-avatars.com/api/?name={{ current_user.username }}" alt="Profile" class="user-avatar">
+            <h3>{{ current_user.username }}</h3>
+            <p class="user-email">{{ current_user.email }}</p>
+        </div>
+
+        <div class="sidebar-section">
+            <h4>Direct Messages</h4>
+            <button class="btn btn-small" id="startDMBtn">➕ New Message</button>
+            <ul id="chatList" class="chat-list">
+                <!-- Populated by JavaScript -->
+            </ul>
+        </div>
+
+        <div class="sidebar-section">
+            <h4>Groups</h4>
+            <button class="btn btn-small" id="createGroupBtn">➕ Create Group</button>
+            <ul id="groupList" class="group-list">
+                <!-- Populated by JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <div class="dashboard-main">
+        <div id="welcomeSection" class="welcome-section">
+            <h2>Welcome to ChartBot, {{ current_user.username }}!</h2>
+            <p>Select a chat to start messaging or create a new group.</p>
+        </div>
+
+        <div id="chatWindow" class="chat-window" style="display: none;">
+            <div class="chat-header">
+                <h3 id="chatTitle">Chat</h3>
+                <div class="chat-status">
+                    <span id="chatStatus" class="status-indicator"></span>
+                </div>
+            </div>
+            <div id="messagesContainer" class="messages-container">
+                <!-- Messages will be displayed here -->
+            </div>
+            <div class="chat-input-area">
+                <form id="messageForm">
+                    <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                    <button type="submit" class="btn-send">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-aside">
+        <div class="aside-section">
+            <h4>Online Users</h4>
+            <ul id="usersList" class="users-list">
+                <!-- Populated by JavaScript -->
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Modals -->
+<div id="userSelectionModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Start a Conversation</h2>
+        <ul id="userSelectionList" class="user-selection-list">
+            <!-- Users will be listed here -->
+        </ul>
+    </div>
+</div>
+
+<div id="createGroupModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Create a New Group</h2>
+        <form id="createGroupForm">
+            <div class="form-group">
+                <label for="groupName">Group Name</label>
+                <input type="text" id="groupName" required placeholder="Enter group name">
+            </div>
+            <div class="form-group">
+                <label for="groupDescription">Description</label>
+                <textarea id="groupDescription" placeholder="Enter group description"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Select Members</label>
+                <div id="memberSelection" class="member-selection">
+                    <!-- Members will be listed here -->
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Group</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
