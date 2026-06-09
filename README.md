@@ -49,6 +49,11 @@ chartbot/
 └── README.md                        # This file
 ```
 
+
+##screenshot:-
+             <img width="1852" height="916" alt="Screenshot 2026-05-31 223056" src="https://github.com/user-attachments/assets/29331584-7d35-43bc-8b02-669edb5753bc" />
+             
+
 ## Installation
 
 ### Prerequisites
