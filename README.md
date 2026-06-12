@@ -61,7 +61,7 @@ chartbot/
 - Python 3.8 or higher
 - pip (Python package manager)
 
-### Setup
+### Setups
 
 1. **Clone or navigate to the project directory:**
    ```bash
@@ -303,4 +303,4 @@ For issues and questions, please create an issue on the repository.
 
 ---
 
-**Built with ❤️ using Flask and Socket.IO**
+**Built with ❤️ using Flask and Socket.IO by nehalgaherwar**
