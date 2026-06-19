@@ -303,4 +303,4 @@ For issues and questions, please create an issue on the repository.
 
 ---
 
-**Built with ❤️ using Flask and Socket.IO by nehalgaherwar**
+**Built with ❤️ using Flask and Socket.IO by Nehal_Gaherwar**
